@@ -1,2 +1,45 @@
-<p>Server ID is {{ serverID }}, Server Status is {{ getServerStatus() }}</p>
-<button [disabled]="allowServerCreation">Add Server</button>
+<input type="text" [(ngModel)]="serverName">
+<!--<p>{{serverName}}</p>-->
+<!--<p>Server ID is {{ serverID }}, Server Status is {{ getServerStatus() }}</p>-->
+<button [disabled]="allowServerCreation" (click)="onServerCreation()">Add Server</button>
+<!--<p>{{serverCreation}}</p>-->
+<!--<p>{{allowServerCreation}}</p>-->
+<!--@if (serverCreated)-->
+<!--{-->
+<!--  <p>server is created</p>-->
+<!--} @else {-->
+<!--  <p>server not created</p>-->
+<!--}-->
+<!--@for (server of servers; track server)-->
+<!--{-->
+<!--  <p>{{server}}</p>-->
+<!--} @empty {-->
+<!--  <p>Table is empty</p>-->
+<!--}-->
+<!--@switch (serverCreation)-->
+<!--{-->
+<!--  @case('notcreated')-->
+<!--  {-->
+<!--    <p>No server created!!</p>-->
+<!--  }-->
+<!--  @case('Created')-->
+<!--  {-->
+<!--    <p>Server was created</p>-->
+<!--  }-->
+<!--  @default {-->
+<!--    <p>Unknown Status</p>-->
+<!--  }-->
+<!--}-->
+
+<div [ngClass]="{
+      'active': isActive,
+      'disabled' : isDisabled
+}">Server</div>
+
+<div [ngStyle]="{
+'font.size.px': fontSize,
+'color': textColor
+}" >Server status: offline</div>
+
+<button (click)="toggleActive()">Toggle Active</button>
+<button (click)="toggleDisable()">Toggle Disable</button>

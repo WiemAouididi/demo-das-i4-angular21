@@ -1,0 +1,37 @@
+<div class="container">
+  <div class="row">
+    <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2">
+      <form>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            class="form-control"
+            id="username"
+            type="text">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            class="form-control"
+            id="email"
+            type="text">
+        </div>
+
+        @for (gender of genders; track gender) {
+          <div class="radio">
+            <label>
+              <input
+                [value]="gender"
+                type="radio">{{ gender }}
+            </label>
+          </div>
+        }
+
+        <button class="btn btn-primary" type="submit">
+          Submit
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

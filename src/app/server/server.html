@@ -1,22 +1,22 @@
-<input type="text" [(ngModel)]="serverName">
-<!--<p>{{serverName}}</p>-->
-<!--<p>Server ID is {{ serverID }}, Server Status is {{ getServerStatus() }}</p>-->
-<button [disabled]="allowServerCreation" (click)="onServerCreation()">Add Server</button>
-<!--<p>{{serverCreation}}</p>-->
-<!--<p>{{allowServerCreation}}</p>-->
-<!--@if (serverCreated)-->
+<input [(ngModel)]="serverName" type="text">
+<p>{{ serverName() | lowercase }}</p>
+<!--<p>Server ID is {{ serverID() }}, Server Status is {{ getServerStatus() }}</p>-->
+<button (click)="onServerCreation()" [disabled]="allowServerCreation()">Add Server</button>
+<!--<p>{{serverCreation()}}</p>-->
+<!--<p>{{allowServerCreation()}}</p>-->
+<!--@if (serverCreated())-->
 <!--{-->
 <!--  <p>server is created</p>-->
 <!--} @else {-->
 <!--  <p>server not created</p>-->
 <!--}-->
-<!--@for (server of servers; track server)-->
+<!--@for (server of servers(); track server)-->
 <!--{-->
 <!--  <p>{{server}}</p>-->
 <!--} @empty {-->
 <!--  <p>Table is empty</p>-->
 <!--}-->
-<!--@switch (serverCreation)-->
+<!--@switch (serverCreation())-->
 <!--{-->
 <!--  @case('notcreated')-->
 <!--  {-->
@@ -31,15 +31,17 @@
 <!--  }-->
 <!--}-->
 
-<div [ngClass]="{
-      'active': isActive,
-      'disabled' : isDisabled
-}">Server</div>
+<!--<div [ngClass]="{-->
+<!--      'active': isActive(),-->
+<!--      'disabled' : isDisabled()-->
+<!--}">Server-->
+<!--</div>-->
 
-<div [ngStyle]="{
-'font.size.px': fontSize,
-'color': textColor
-}" >Server status: offline</div>
+<!--<div [ngStyle]="{-->
+<!--'font.size.px': fontSize(),-->
+<!--'color': textColor()-->
+<!--}">Server status: offline-->
+<!--</div>-->
 
-<button (click)="toggleActive()">Toggle Active</button>
-<button (click)="toggleDisable()">Toggle Disable</button>
+<!--<button (click)="toggleActive()">Toggle Active</button>-->
+<!--<button (click)="toggleDisable()">Toggle Disable</button>-->

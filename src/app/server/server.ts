@@ -1,45 +1,43 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NgClass, NgStyle } from '@angular/common';
-import { isActive } from '@angular/router';
+import { LowerCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-server',
   templateUrl: './server.html',
   styleUrl: './server.css',
-  imports: [FormsModule, NgClass, NgStyle],
+  imports: [FormsModule, LowerCasePipe],
 })
 export class Server {
-  serverID = 10;
-  serverStatus = 'offline';
-  allowServerCreation = false;
-  serverCreation = 'not created';
-  serverName = 'Server 1';
-  serverCreated = false;
-  servers = ['Server 1', 'Server 2'];
+  serverID = signal(10);
+  serverStatus = signal('offline');
+  allowServerCreation = signal(false);
+  serverCreation = signal('not created');
+  serverName = signal('Server 1');
+  serverCreated = signal(false);
+  servers = signal(['Server 1', 'Server 2']);
 
-  isActive = true;
-  isDisabled = false;
+  isActive = signal(true);
+  isDisabled = signal(false);
 
-  fontSize = 21;
-  textColor = 'blue';
+  fontSize = signal(21);
+  textColor = signal('blue');
 
   toggleActive() {
-    this.isActive = false;
+    this.isActive.set(false);
   }
 
   toggleDisable() {
-    this.isDisabled = true;
+    this.isDisabled.set(true);
   }
 
   getServerStatus() {
-    return this.serverStatus;
+    return this.serverStatus();
   }
 
   onServerCreation() {
-    this.serverCreation = 'created';
-    this.serverCreated = true;
-    //alert('Server was created!!');
-    this.servers.push(this.serverName);
+    this.serverCreation.set('created');
+    this.serverCreated.set(true);
+    this.servers.update((list) => [...list, this.serverName()]);
   }
 }
